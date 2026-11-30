@@ -60,6 +60,26 @@ docker run --rm -e PORT=8080 -p 8080:8080 easybook
 
 Приложение развёрнуто на [Render](https://render.com) как Web Service (Docker, бесплатный тариф) из ветки `main`, каждый коммит в `main` деплоится автоматически. `PORT` Render задаёт сам.
 
+## CI и релизы
+
+Эти воркфлоу работают без модели: секрета Claude у них нет.
+
+### Тесты и линтер (`ci`)
+
+Воркфлоу [`.github/workflows/ci.yml`](.github/workflows/ci.yml) запускается на каждый push в любую ветку, в том числе в ветки PR. Он ставит инструменты из `mise.toml` и выполняет `mise run check`, то есть те же проверки, что и локально: форматирование, линтер, типы, knip, syncpack, API-тесты, расхождение контракта, booking-rule probe, Playwright e2e на реальном сервере и сборку. Новый push в ту же ветку отменяет устаревший прогон.
+
+- **Где смотреть:** [Actions → ci](https://github.com/Asela24/ai-for-developers-project-387/actions/workflows/ci.yml), в PR это проверка `check`.
+
+Автотесты Хекслета (`hexlet-check.yml`) идут отдельно, на каждый push в любую ветку и тег. Их статус показывает бейдж в начале README.
+
+### Релизы (`release-please`)
+
+Воркфлоу [`.github/workflows/release-please.yml`](.github/workflows/release-please.yml) запускается на каждый push в `main`. [release-please](https://github.com/googleapis/release-please) читает коммиты в формате Conventional Commits (их проверяет commitlint в хуке `commit-msg`), затем создаёт или обновляет release-PR с новой версией и `CHANGELOG.md`. Версия и настройки лежат в [`.release-please-manifest.json`](.release-please-manifest.json) и [`release-please-config.json`](release-please-config.json).
+
+- **Что попадает в релиз:** `feat:` поднимает minor, `fix:` поднимает patch, `!` после типа (`feat!:`) или футер `BREAKING CHANGE:` поднимает major (из `0.x` сразу в `1.0.0`). Коммиты `chore:`, `docs:`, `ci:` и `test:` release-PR не создают. Старые коммиты в другом формате (`Add README.md`) release-please пропускает, переписывать историю не нужно.
+- **Мерж release-PR** делает человек: тогда release-please ставит тег и создаёт GitHub Release.
+- **Где смотреть:** прогоны на странице [Actions → release-please](https://github.com/Asela24/ai-for-developers-project-387/actions/workflows/release-please.yml), release-PR в [списке PR](https://github.com/Asela24/ai-for-developers-project-387/pulls?q=is%3Apr+label%3A%22autorelease%3A+pending%22).
+
 ## Проверка сценариев
 
 Воркфлоу [`.github/workflows/verify.yml`](.github/workflows/verify.yml) на каждом PR проверяет доработку независимо от сессии, которая её писала. Это отдельное задание CI без секрета модели, логика лежит в [`scripts/verify-scenarios.sh`](scripts/verify-scenarios.sh).
@@ -169,6 +189,12 @@ docker run --rm -e PORT=8080 -p 8080:8080 easybook
 ## Pull request
 
 Описание PR заполняется по шаблону [`.github/pull_request_template.md`](.github/pull_request_template.md): что и зачем со ссылкой `Refs #N` на тикет, выполненные проверки, уровень риска и способ отката. GitHub подставляет шаблон в каждый новый PR, в том числе созданный по ссылке от `@claude`.
+
+## Самооценка
+
+Личные выводы о том, как на деле работал GitHub-агент (доработка: issue [#7](https://github.com/Asela24/ai-for-developers-project-387/issues/7) → спека [#9](https://github.com/Asela24/ai-for-developers-project-387/issues/9) → тикет [#10](https://github.com/Asela24/ai-for-developers-project-387/issues/10) → PR [#16](https://github.com/Asela24/ai-for-developers-project-387/pull/16)).
+
+1. Всё было круто, но он часто бежал впереди паровоза, и его нужно было прям останавливать. Часто делал слишком много, но мне очень понравились скиллы и то, как он помогает всё триажить.
 
 ---
 

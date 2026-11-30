@@ -65,6 +65,7 @@ The scenarios come from the spec, not from you: implement against the main and a
 - **Bug fix:** the new or extended test fails on the base commit and passes after the fix; the adjacent scenario passes on both.
 - **New feature:** the main scenario fails without the new behaviour and passes with it.
 - Extending an existing e2e test with the new steps is fine when it fits better than a new test.
+- The spec is the source of truth. If review changes something the spec fixes (a contract field name, a limit, a scenario), update the spec and its tickets in the same step as the code, and the PR body too. The reviewer treats any mismatch with the spec as a blocker.
 
 ## Agent skills
 

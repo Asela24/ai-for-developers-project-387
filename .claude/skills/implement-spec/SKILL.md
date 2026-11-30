@@ -21,6 +21,13 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 1. Read the spec and tickets to understand the task graph.
 
+   Before any code, check the spec's `## Verification Scenarios` section (the format `to-spec` writes and `scripts/verify-scenarios.sh` parses, run by `.github/workflows/verify.yml`). Stop if any of these holds:
+   - the section, the ``- Main: `…` `` line or the ``- Adjacent: `…` `` line is missing, or a title is empty;
+   - a title is still a template placeholder in `<…>`, such as `<title of the e2e test for the new behaviour or the fixed bug>`;
+   - the Adjacent title is not an existing test: search `apps/web/e2e` for the exact title (the Main title may name a test this change adds, so it is not checked this way).
+
+   Then say what is wrong and ask the spec owner to fix the scenarios. Don't pick or change them yourself, and don't start implementing: `verify` would fail on the PR and nothing would prove the change.
+
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
 3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
