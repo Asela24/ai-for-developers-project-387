@@ -4,7 +4,8 @@ import { apiPort } from "./ports";
 
 const api = `http://127.0.0.1:${apiPort}`;
 
-const topic = "Хочу разобрать архитектуру\nи план релиза";
+// Indented lines: the Owner must see runs of spaces as typed, not collapsed.
+const topic = "Хочу разобрать:\n  1. архитектуру\n  2. план релиза";
 
 test("Guest books a free Slot with a topic and the Owner sees it in the upcoming Bookings", async ({
   page,
@@ -109,9 +110,9 @@ test("Guest books a free Slot with a topic and the Owner sees it in the upcoming
   await expect(booking).toContainText("Лидия");
   await expect(booking).toContainText("Разбор");
   await expect(booking).toContainText(`${dayName}, ${time}`);
-  const shownTopic = booking.getByText("Хочу разобрать архитектуру");
-  await expect(shownTopic).toHaveCSS("white-space", "pre-line");
-  // innerText keeps the line break, so the topic is shown exactly as typed.
+  const shownTopic = booking.getByText("Хочу разобрать:");
+  await expect(shownTopic).toHaveCSS("white-space", "pre-wrap");
+  // innerText follows the rendered white-space: line breaks and indentation are shown as typed.
   expect(await shownTopic.innerText()).toBe(topic);
   const lines = await booking.locator("p").allInnerTexts();
   expect(lines.indexOf("lidia@example.com")).toBeGreaterThan(-1);
