@@ -70,13 +70,13 @@ docker run --rm -e PORT=8080 -p 8080:8080 easybook
 
 - **Где смотреть:** [Actions → ci](https://github.com/Asela24/ai-for-developers-project-387/actions/workflows/ci.yml), в PR это проверка `check`.
 
-Автотесты Хекслета (`hexlet-check.yml`) идут отдельно, на каждый коммит. Их статус показывает бейдж в начале README.
+Автотесты Хекслета (`hexlet-check.yml`) идут отдельно, на каждый push в любую ветку и тег. Их статус показывает бейдж в начале README.
 
 ### Релизы (`release-please`)
 
 Воркфлоу [`.github/workflows/release-please.yml`](.github/workflows/release-please.yml) запускается на каждый push в `main`. [release-please](https://github.com/googleapis/release-please) читает коммиты в формате Conventional Commits (их проверяет commitlint в хуке `commit-msg`), затем создаёт или обновляет release-PR с новой версией и `CHANGELOG.md`. Версия и настройки лежат в [`.release-please-manifest.json`](.release-please-manifest.json) и [`release-please-config.json`](release-please-config.json).
 
-- **Что попадает в релиз:** `feat:` поднимает minor, `fix:` поднимает patch. Коммиты `chore:`, `docs:`, `ci:` и `test:` release-PR не создают. Старые коммиты в другом формате (`Add README.md`) release-please пропускает, переписывать историю не нужно.
+- **Что попадает в релиз:** `feat:` поднимает minor, `fix:` поднимает patch, `!` после типа (`feat!:`) или футер `BREAKING CHANGE:` поднимает major (из `0.x` сразу в `1.0.0`). Коммиты `chore:`, `docs:`, `ci:` и `test:` release-PR не создают. Старые коммиты в другом формате (`Add README.md`) release-please пропускает, переписывать историю не нужно.
 - **Мерж release-PR** делает человек: тогда release-please ставит тег и создаёт GitHub Release.
 - **Где смотреть:** прогоны на странице [Actions → release-please](https://github.com/Asela24/ai-for-developers-project-387/actions/workflows/release-please.yml), release-PR в [списке PR](https://github.com/Asela24/ai-for-developers-project-387/pulls?q=is%3Apr+label%3A%22autorelease%3A+pending%22).
 
