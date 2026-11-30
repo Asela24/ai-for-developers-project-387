@@ -21,6 +21,8 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 1. Read the spec and tickets to understand the task graph.
 
+   Before any code, check that the spec has a `## Verification Scenarios` section with ``- Main: `…` `` and ``- Adjacent: `…` `` lines (the format `to-spec` writes and `.github/workflows/verify.yml` parses). If it is missing or a line is empty, stop: say which is missing and ask the spec owner to choose the scenarios. Don't pick them yourself, and don't start implementing; without them `verify` fails on the PR and nothing proves the change.
+
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
 3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
