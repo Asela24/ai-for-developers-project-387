@@ -190,6 +190,12 @@ docker run --rm -e PORT=8080 -p 8080:8080 easybook
 
 Описание PR заполняется по шаблону [`.github/pull_request_template.md`](.github/pull_request_template.md): что и зачем со ссылкой `Refs #N` на тикет, выполненные проверки, уровень риска и способ отката. GitHub подставляет шаблон в каждый новый PR, в том числе созданный по ссылке от `@claude`.
 
+## Самооценка
+
+Личные выводы о том, как на деле работал GitHub-агент (доработка: issue [#7](https://github.com/Asela24/ai-for-developers-project-387/issues/7) → спека [#9](https://github.com/Asela24/ai-for-developers-project-387/issues/9) → тикет [#10](https://github.com/Asela24/ai-for-developers-project-387/issues/10) → PR [#16](https://github.com/Asela24/ai-for-developers-project-387/pull/16)).
+
+1. Всё было круто, но он часто бежал впереди паровоза, и его нужно было прям останавливать. Часто делал слишком много, но мне очень понравились скиллы и то, как он помогает всё триажить.
+
 ---
 
 <details>
